@@ -7,13 +7,15 @@ import About from './pages/About'
 import Business from './pages/Business'
 import Blog from './pages/Blog'
 import Signup from './components/Signup'
+import Dashboard from './pages/Dashboard'
+import Picturenvigate from './pages/Picturenvigate'
+import Footer from './components/Footer'
 
-//authContext
-import AuthProvider from './context/Authcontex'
 
 import './App.css'
 import Lenis from 'lenis'
 import { useEffect } from 'react'
+
 
 const App = () => {
   const routes = [
@@ -45,7 +47,15 @@ const App = () => {
     {
       path: '/signup',
       element: <Signup />
-    }
+    },
+    {
+      path: '/dashboard',
+      element: <Dashboard />
+    },
+    {
+      path: '/picturenavigate',
+      element: <Picturenvigate />
+    },
   ]
 
   useEffect(() => {
@@ -55,7 +65,7 @@ const App = () => {
   }, [])
 
   return (
-    <AuthProvider>
+  
       <Router>
         <Header />
         <Routes>
@@ -63,8 +73,8 @@ const App = () => {
             return <Route key={index} path={item.path} element={item.element} />
           })}
         </Routes>
+        
       </Router>
-    </AuthProvider>
   )
 }
 

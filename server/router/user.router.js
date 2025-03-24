@@ -16,7 +16,7 @@ router.post(
       .isLength({ min: 3 })
       .withMessage('firstname to be short'),
 
-    body('fullname.lastname').optional()
+    body('fullname.lastname').optional(),
   ],
   userRegister
 )

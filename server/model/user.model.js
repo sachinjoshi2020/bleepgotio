@@ -24,7 +24,8 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     select: false
-  }
+  },
+
 })
 
 userSchema.methods.genAuthToken = function () {

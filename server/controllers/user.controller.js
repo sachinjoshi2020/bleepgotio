@@ -19,7 +19,7 @@ export const userRegister = async (req, res, next) => {
     firstname: fullname.firstname,
     lastname: fullname.lastname,
     email,
-    password: hashPassword
+    password: hashPassword,
   })
 
   const token = user.genAuthToken()

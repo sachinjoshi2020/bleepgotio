@@ -84,34 +84,34 @@ const Homeexplore = () => {
   }, []);
 
   return (
-    <div className="bg-yellow-200 p-4 h-screen">
-      <p className="w-screen font-semibold flex justify-center items-center gap-2 animate-arrow">
+    <div className="bg-yellow-200 p-4 min-h-screen">
+      <p className="font-semibold flex justify-center items-center gap-2 animate-arrow text-lg sm:text-xl md:text-2xl lg:text-3xl">
         Here’s how it works <IoIosArrowDown />{" "}
       </p>
 
-      <div className="w-screen h-full flex justify-around items-center">
-        <div className="relative flex items-center animate-image">
+      <div className="w- h-full flex flex-col sm:flex-row justify-center items-center sm:justify-around">
+        <div className="relative flex items-center animate-image mb-4 sm:mb-0">
           <img
             src="https://s.pinimg.com/webapp/center-2d76a691.png"
-            className="w-56"
-            alt=""
+            className="w-48 sm:w-56 md:w-72 object-cover"
+            alt="Explore"
           />
-          <div className="absolute flex items-center justify-center font-semibold text-2xl w-80 gap-2 h-20 right-6 rounded-full bg-white text-red-700">
+          <div className="absolute flex items-center justify-center font-semibold text-xl sm:text-2xl md:text-3xl w-80 gap-2 h-20 right-6 rounded-full bg-white text-red-700">
             <IoMdSearch className="mt-3" /> easy chicken dinner
           </div>
         </div>
 
         <div className="flex flex-col items-center gap-4 animate-text">
-          <h1 className="text-6xl font-bold text-red-700">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-red-700">
             Search for an idea
           </h1>
 
-          <p className="w-96 font-semibold text-red-800">
+          <p className="w-72 sm:w-96 md:w-112 font-semibold text-red-800 text-base sm:text-lg md:text-xl text-center">
             What do you want to try next? Think of something you’re into—like
             “easy chicken dinner”—and see what you find.
           </p>
 
-          <button className="px-9 py-5 bg-red-700 text-white rounded-full animate-button">
+          <button className="px-8 py-4 sm:px-9 sm:py-5 bg-red-700 text-white rounded-full animate-button text-lg sm:text-xl">
             Explore
           </button>
         </div>

@@ -1,131 +1,152 @@
-import gsap from 'gsap'
-import { useEffect, useRef } from 'react'
-import { CiSearch } from 'react-icons/ci'
-import { Link } from 'react-router-dom'
-import logo from '../assets/images/brandLogo.png'
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { CiSearch } from 'react-icons/ci';
+import { Link } from 'react-router-dom';
+import { FiUpload, FiX, FiMenu } from 'react-icons/fi';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import logo from '../assets/images/brandLogo.png';
 
-import { IoLogOut } from 'react-icons/io5'
-
-import { useAuth } from '../context/Authcontex'
+gsap.registerPlugin(ScrollTrigger);
 
 const Header = () => {
-  const { user, logout } = useAuth()
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
 
-  const navRef = useRef()
+  const navLinks = [
+    { path: '/today', name: 'Today' },
+    { path: '/watch', name: 'Watch' },
+    { path: '/about', name: 'About' },
+    { path: '/business', name: 'Business' },
+    { path: '/blog', name: 'Blog' }
+  ];
 
   useEffect(() => {
-    const tl = gsap.timeline()
-    tl.from('.navBrand', {
-      opacity: 0
-    })
-
-    tl.from('.menuStatus', {
-      y: -45,
-      stagger: 0.1
-    })
-
-    tl.from('.logo', {
-      scale: 1.3,
-      rotate: 360,
-      duration: 0.5
-    })
-
-    tl.from('.rightStatus', {
+    // Animate header on mount
+    gsap.from(headerRef.current, {
+      y: -100,
       opacity: 0,
-      y: -9
-    })
-  }, [])
+      duration: 0.8,
+      ease: 'power4.out'
+    });
 
-  const navLink = [
-    {
-      path: '/today',
-      name: 'Today'
-    },
-    {
-      path: '/watch',
-      name: 'Watch'
-    },
-    {
-      path: '/about',
-      name: 'About'
-    },
-    {
-      path: '/business',
-      name: 'Business'
-    },
-    {
-      path: '/blog',
-      name: 'Blog'
+    // Animate nav links
+    gsap.from('.nav-item', {
+      y: 20,
+      opacity: 0,
+      stagger: 0.1,
+      delay: 0.2,
+      scrollTrigger: {
+        trigger: headerRef.current,
+        start: 'top center'
+      }
+    });
+
+    // Detect scroll for header shadow effect
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const handleFileUpload = (e) => {
+    if (e.target.files.length > 0) {
+      const file = e.target.files[0];
+      console.log('Uploaded file:', file.name);
     }
-  ]
+  };
 
   return (
-    <nav
-      ref={navRef}
-      className='sticky top-0 navBrand flex justify-around items-center py-3 bg-slate-100 w-screen'
+    <header
+      ref={headerRef}
+      className={`fixed w-full top-0 z-50 backdrop-blur-md transition-shadow duration-300 ${
+        isScrolled ? 'shadow-lg' : 'shadow-none'
+      } bg-white/80 dark:bg-gray-900/80`}
     >
-      <div className='leftState flex items-center gap-10'>
-        <img
-          src={logo}
-          className='w-10 h-10 object-cover rounded-full duration-500  hover:rotate-[360deg] cursor-pointer border p-1 border-slate-400 logo'
-          alt='Bleepgot_Logo'
-        />
+      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          
+          {/* Logo Section */}
+          <Link to="/" className="flex items-center space-x-2 transform transition-transform hover:scale-105">
+            <img src={logo} alt="Bleepgot Logo" className="w-10 h-10 object-cover rounded-full border-2 border-emerald-500/30 p-1" />
+            <span className="text-xl font-bold text-gray-800 dark:text-white">Bleepgot</span>
+          </Link>
 
-        <div className='flex gap-6' style={{ fontWeight: '500' }}>
-          {navLink.map((item, index) => {
-            return (
-              <Link className='menuStatus' key={index} to={item.path}>
-                {item.name}
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-      <div className='rightStatus flex gap-6' style={{ fontWeight: '500' }}>
-        <div className='flex items-center gap-1'>
-          <input
-            type='text'
-            placeholder='Search...'
-            className='p-2 px-4 bg-slate-100 text-gray-800 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 ease-in-out shadow-sm w-64'
-          />
-
-          <button className='p-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-400 transition duration-300 ease-in-out flex items-center justify-center'>
-            <CiSearch className='w-7 h-6' />
-          </button>
-        </div>
-
-        <div className='flex gap-6'>
-          {user ? (
-            <div className='flex gap-4 items-center'>
-              <h1>Welcome, {user.email.split('@')[0]}</h1>
-              <button
-                title='Logout'
-                onClick={logout}
-                className='px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-green-400 transition duration-300 ease-in-out'
-              >
-                <IoLogOut />
-              </button>
-            </div>
-          ) : (
-            <div className='flex gap-4'>
-              {/* Login Button */}
-              <button className='px-6 py-2 bg-gray-200  rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 hover:text-white transition duration-300 ease-in-out'>
-                Login
-              </button>
-
-              {/* Sign Up Button */}
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((item, index) => (
               <Link
-                to='/signup'
-                className='px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-green-400 transition duration-300 ease-in-out'
+                key={index}
+                to={item.path}
+                className="nav-item text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-300 relative group"
               >
-                Sign Up
+                {item.name}
+                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-emerald-500 transition-all duration-300 group-hover:w-full" />
               </Link>
-            </div>
-          )}
-        </div>
-      </div>
-    </nav>
-  )
-}
+            ))}
+          </div>
 
-export default Header
+          {/* Right Section */}
+          <div className="flex items-center space-x-4">
+            {/* Search Bar */}
+            <div className="relative hidden sm:flex items-center">
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-4 pr-10 py-2 w-48 bg-white/90 dark:bg-gray-800/90 rounded-lg border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all duration-300"
+              />
+              <CiSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+            </div>
+
+            {/* Upload Button */}
+            <label htmlFor="file-upload" className="hidden sm:flex items-center px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-all cursor-pointer">
+              <FiUpload className="mr-2" />
+              <span>Upload</span>
+              <input type="file" id="file-upload" className="hidden" onChange={handleFileUpload} />
+            </label>
+
+            {/* Mobile Menu Toggle */}
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-emerald-500">
+              {isMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-16 left-0 right-0 bg-white dark:bg-gray-800 shadow-lg py-4 px-6">
+            <nav className="flex flex-col space-y-4">
+              {navLinks.map((item, index) => (
+                <Link key={index} to={item.path} className="text-gray-600 dark:text-gray-300 hover:text-emerald-500 transition-colors" onClick={() => setIsMenuOpen(false)}>
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Mobile Search */}
+            <div className="mt-4 relative">
+              <input type="text" placeholder="Search..." className="w-full pl-4 pr-10 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <CiSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            </div>
+
+            {/* Mobile Upload */}
+            <label htmlFor="file-upload" className="mt-4 flex items-center justify-center px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+              <FiUpload className="mr-2" />
+              <span>Upload</span>
+              <input type="file" id="file-upload" className="hidden" onChange={handleFileUpload} />
+            </label>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
+
+export default Header;
